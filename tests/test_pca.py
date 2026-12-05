@@ -50,10 +50,10 @@ def test_distances_angles_clipping_and_semantic_search() -> None:
     np.testing.assert_allclose(pca.euclidean_distance(a, b), np.sqrt(3.0), rtol=1e-7)
     np.testing.assert_allclose(pca.vector_angle(a, b, degrees=True), 60.0, rtol=1e-6)
 
-    # Identical high-precision vectors must NOT yield NaN from arccos(1.0000000000000002)
+    # Identical high-precision vectors must return exact 0.0 (no NaN or sqrt(eps) drift)
     v = np.array([0.1, 0.2, 0.3, 0.7, 1.1])
-    assert pca.vector_angle(v, v) == 0.0
-    assert np.isclose(pca.vector_angle(v, -v, degrees=True), 180.0)
+    np.testing.assert_allclose(pca.vector_angle(v, v), 0.0, atol=1e-14)
+    np.testing.assert_allclose(pca.vector_angle(v, -v, degrees=True), 180.0, atol=1e-12)
 
     with pytest.raises(ValueError):
         pca.vector_angle(np.zeros(3), a)

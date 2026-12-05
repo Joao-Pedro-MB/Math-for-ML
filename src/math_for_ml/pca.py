@@ -136,10 +136,11 @@ def pairwise_distances(X: ArrayLike, Y: ArrayLike | None = None) -> FloatArray:
 
 
 def vector_angle(x0: ArrayLike, x1: ArrayLike, *, degrees: bool = False) -> float:
-    """Compute the angle between two non-zero vectors using numerically clipped ``arccos``.
+    """Compute the angle between two non-zero vectors using Kahan's stable ``2 * atan2`` formula.
 
-    Clipping cosine similarity to ``[-1.0, 1.0]`` prevents floating-point rounding
-    (e.g., ``1.0000000000000002``) from returning ``NaN`` on identical vectors.
+    Uses ``2 * atan2(|| ||v|| u - ||u|| v ||, || ||v|| u + ||u|| v ||)``, eliminating both
+    the ``arccos(>1.0) -> NaN`` hazard and the ``sqrt(eps)`` precision loss of ``arccos``
+    for small angles across all floating-point/SIMD architectures.
     """
     u = np.asarray(x0, dtype=np.float64).ravel()
     v = np.asarray(x1, dtype=np.float64).ravel()
@@ -147,8 +148,15 @@ def vector_angle(x0: ArrayLike, x1: ArrayLike, *, degrees: bool = False) -> floa
     norm_v = float(np.linalg.norm(v))
     if norm_u <= 1e-24 or norm_v <= 1e-24:
         raise ValueError("Angle is undefined for zero-norm vectors")
-    cos_theta = float(np.clip((u @ v) / (norm_u * norm_v), -1.0, 1.0))
-    theta = float(np.arccos(cos_theta))
+    u_scaled = norm_v * u
+    v_scaled = norm_u * v
+    theta = float(
+        2.0
+        * np.arctan2(
+            np.linalg.norm(u_scaled - v_scaled),
+            np.linalg.norm(u_scaled + v_scaled),
+        )
+    )
     return float(np.degrees(theta)) if degrees else theta
 
 
