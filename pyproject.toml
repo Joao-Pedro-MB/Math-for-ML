@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "math-for-ml"
+version = "1.0.0"
+description = "Interactive Mathematics for Machine Learning curriculum, glass-box + 2026 JAX/SciPy/scikit-learn/Array-API implementations, and real-world AI experiments for learners of all ages."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [
+    { name = "João Pedro de Moraes Bonucci" }
+]
+keywords = [
+    "mathematics",
+    "machine-learning",
+    "linear-algebra",
+    "multivariate-calculus",
+    "pca",
+    "backpropagation",
+    "pagerank",
+    "jax",
+    "array-api",
+    "education",
+]
+dependencies = [
+    "numpy>=2.2",
+    "scipy>=1.15",
+    "scikit-learn>=1.6",
+    "jax>=0.5",
+    "einops>=0.8",
+    "array-api-compat>=1.11",
+    "matplotlib>=3.10",
+]
+
+[project.scripts]
+math-for-ml = "math_for_ml.cli:main"
+
+[project.urls]
+Homepage = "https://joao-pedro-mb.github.io/Math-for-ML/"
+Repository = "https://github.com/Joao-Pedro-MB/Math-for-ML"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.9",
+    "ty>=0.0.1a0",
+    "nbformat>=5.10",
+    "nbclient>=0.10",
+    "ipykernel>=6.29",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/math_for_ml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/_nb_*.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

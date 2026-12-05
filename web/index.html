@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Math for ML — Interactive Visual Playground (All Ages)</title>
+    <meta
+      name="description"
+      content="Explore Linear Algebra, PageRank, Gradient Descent, and PCA interactively in your browser — built for curious learners of all ages."
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-badge">Math-for-ML</span>
+          <div>
+            <h1>Interactive Visual Playground</h1>
+            <p class="subtitle">
+              Intuition first, exact math second, 2026 AI stack third — designed for learners of all ages.
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a
+            class="btn btn-ghost"
+            href="https://github.com/Joao-Pedro-MB/Math-for-ML"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Repo &amp; 10 Notebooks ↗
+          </a>
+          <button id="theme-toggle" class="btn btn-primary" type="button" aria-label="Toggle Light or Dark Theme">
+            Toggle Theme
+          </button>
+        </div>
+      </div>
+
+      <nav class="tab-bar" aria-label="Interactive math sandboxes">
+        <button class="tab-btn active" data-tab="basis-lab" type="button">
+          1. Basis, Gram-Schmidt &amp; Mirror Bear
+        </button>
+        <button class="tab-btn" data-tab="pagerank-lab" type="button">
+          2. PageRank &amp; Spider Trap
+        </button>
+        <button class="tab-btn" data-tab="canyon-lab" type="button">
+          3. Gradient Descent Canyon Race
+        </button>
+        <button class="tab-btn" data-tab="pca-lab" type="button">
+          4. 2D PCA &amp; Shadow Projection
+        </button>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <!-- TAB 1: Basis, Gram-Schmidt & Reflecting Bear -->
+      <section id="basis-lab" class="lab-panel active">
+        <div class="lab-grid">
+          <div class="canvas-card">
+            <div class="canvas-header">
+              <h2>Drag Basis Vectors b₁ (Mirror Axis) &amp; b₂</h2>
+              <span class="hint">Drag the blue or amber arrowheads directly on the grid!</span>
+            </div>
+            <canvas id="basis-canvas" width="640" height="460"></canvas>
+          </div>
+          <aside class="controls-card">
+            <h3>Controls &amp; Live Metrics</h3>
+            <div class="preset-row">
+              <button class="chip" data-basis-preset="mirror" type="button">Tilted Mirror</button>
+              <button class="chip" data-basis-preset="shear" type="button">Skewed Basis</button>
+              <button class="chip" data-basis-preset="collinear" type="button">Near-Singular!</button>
+              <button class="chip" data-basis-preset="ortho" type="button">45° Orthonormal</button>
+            </div>
+            <label class="toggle-row">
+              <input id="basis-show-gs" type="checkbox" checked />
+              Show Gram-Schmidt Orthonormal Frame (e₁, e₂)
+            </label>
+            <label class="toggle-row">
+              <input id="basis-show-bear" type="checkbox" checked />
+              Reflect Geometric Panda Bear (T = E · diag(1,-1) · Eᵀ)
+            </label>
+            <div class="metrics-box" id="basis-metrics"></div>
+            <a
+              class="notebook-link"
+              href="https://github.com/Joao-Pedro-MB/Math-for-ML/blob/main/notebooks/01_linear_algebra/03_change_of_basis_and_transformations.ipynb"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Full Notebook: Reflecting Bear &amp; YCbCr →
+            </a>
+          </aside>
+        </div>
+        <div class="pedagogy-row">
+          <article class="edu-card">
+            <h4>Everyday Intuition (Ages 12+)</h4>
+            <p>
+              To draw a mirror reflection across a tilted mirror, tilt your head so the mirror lies
+              flat (<strong>Eᵀ</strong>), flip upside-down (<strong>diag(1, −1)</strong>), then tilt
+              your head back (<strong>E</strong>). Watch what happens to the parallelogram area when
+              b₁ and b₂ point nearly the same way!
+            </p>
+          </article>
+          <article class="edu-card">
+            <h4>Exact Mathematics</h4>
+            <p>
+              Modified Gram-Schmidt turns skewed columns <code>B = [b₁, b₂]</code> into an
+              orthonormal frame <code>E = [e₁, e₂]</code> satisfying <code>EᵀE = I</code>. The
+              reflection matrix <code>T = E diag(1, -1) Eᵀ</code> satisfies <code>T² = I</code> and
+              <code>det(T) = -1</code>.
+            </p>
+          </article>
+          <article class="edu-card">
+            <h4>Where 2026 AI Uses This</h4>
+            <p>
+              Householder reflections power LAPACK/SciPy QR solvers, JPEG/AV1 RGB→YCbCr color
+              compression, rotary positional embeddings (RoPE) in Transformers, and orthogonal LoRA
+              weight adapters.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: PageRank & Spider Trap -->
+      <section id="pagerank-lab" class="lab-panel">
+        <div class="lab-grid">
+          <div class="canvas-card">
+            <div class="canvas-header">
+              <h2>Micro-Internet Random Surfer Simulation</h2>
+              <span class="hint">Toggle Geoff's Spider Trap &amp; adjust teleportation damping d</span>
+            </div>
+            <canvas id="pagerank-canvas" width="640" height="460"></canvas>
+          </div>
+          <aside class="controls-card">
+            <h3>Controls &amp; Convergence</h3>
+            <label class="toggle-row">
+              <input id="pr-trap" type="checkbox" checked />
+              Include Geoff's Self-Linking Spider Trap
+            </label>
+            <label class="slider-label">
+              <span>Damping Factor d: <strong id="pr-damping-val">0.85</strong></span>
+              <input id="pr-damping" type="range" min="0.10" max="1.00" step="0.05" value="0.85" />
+            </label>
+            <div class="preset-row">
+              <button id="pr-step" class="btn btn-primary" type="button">Step +1 Click</button>
+              <button id="pr-converge" class="btn btn-ghost" type="button">Converge (×50)</button>
+              <button id="pr-reset" class="btn btn-ghost" type="button">Reset Equal</button>
+            </div>
+            <div class="metrics-box" id="pr-metrics"></div>
+            <a
+              class="notebook-link"
+              href="https://github.com/Joao-Pedro-MB/Math-for-ML/blob/main/notebooks/01_linear_algebra/04_pagerank_and_markov_chains.ipynb"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Full Notebook: 10k-Node Sparse &amp; Personalized PageRank →
+            </a>
+          </aside>
+        </div>
+        <div class="pedagogy-row">
+          <article class="edu-card">
+            <h4>Everyday Intuition (Ages 12+)</h4>
+            <p>
+              Imagine 100 explorers clicking random links every minute. Without teleportation
+              (<strong>d = 1.00</strong>), anyone visiting Geoff's self-linking page is trapped
+              forever! Setting <strong>d = 0.85</strong> lets 15% of explorers teleport to a random
+              page every turn.
+            </p>
+          </article>
+          <article class="edu-card">
+            <h4>Exact Mathematics</h4>
+            <p>
+              Power iteration finds the principal eigenvector (<code>λ = 1</code>) of the damped
+              Markov operator <code>r⁽ᵗ⁺¹⁾ = d L r⁽ᵗ⁾ + (1 - d) v</code> without ever running an
+              <code>O(n³)</code> eigensolver.
+            </p>
+          </article>
+          <article class="edu-card">
+            <h4>Where 2026 AI Uses This</h4>
+            <p>
+              Sparse <code>scipy.sparse.csc_array</code> Personalized PageRank drives GraphRAG
+              multi-hop knowledge retrieval, citation authority ranking, and real-time graph
+              recommenders at billion-edge scale.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 3: Gradient Descent Canyon Race -->
+      <section id="canyon-lab" class="lab-panel">
+        <div class="lab-grid">
+          <div class="canvas-card">
+            <div class="canvas-header">
+              <h2>SGD vs. Momentum vs. Adam in a Loss Canyon</h2>
+              <span class="hint">Click anywhere on the contour map to drop a new starting point!</span>
+            </div>
+            <canvas id="canyon-canvas" width="640" height="460"></canvas>
+          </div>
+          <aside class="controls-card">
+            <h3>Optimizer Parameters</h3>
+            <label class="slider-label">
+              <span>Learning Rate (η): <strong id="canyon-lr-val">0.12</strong></span>
+              <input id="canyon-lr" type="range" min="0.02" max="0.22" step="0.01" value="0.12" />
+            </label>
+            <label class="slider-label">
+              <span>Canyon Narrow Curvature: <strong id="canyon-curv-val">14</strong>×</span>
+              <input id="canyon-curv" type="range" min="1" max="24" step="1" value="14" />
+            </label>
+            <div class="preset-row">
+              <button class="chip" data-canyon-preset="gentle" type="button">Round Bowl (1×)</button>
+              <button class="chip" data-canyon-preset="narrow" type="button">Steep Canyon (14×)</button>
+              <button class="chip" data-canyon-preset="zigzag" type="button">SGD Zig-Zag!</button>
+            </div>
+            <div class="metrics-box" id="canyon-metrics"></div>
+            <a
+              class="notebook-link"
+              href="https://github.com/Joao-Pedro-MB/Math-for-ML/blob/main/notebooks/02_multivariate_calculus/01_gradient_descent_and_curve_fitting.ipynb"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Full Notebook: Gradient Descent &amp; JAX Autodiff →
+            </a>
+          </aside>
+        </div>
+        <div class="pedagogy-row">
+          <article class="edu-card">
+            <h4>Everyday Intuition (Ages 12+)</h4>
+            <p>
+              When a valley is steep side-to-side but flat along the floor, plain Steepest Descent
+              (red) bounces violently between the walls! Momentum (amber) rolls smoothly like a heavy
+              marble, and Adam (emerald) gives each axis its own automatic brake.
+            </p>
+          </article>
+          <article class="edu-card">
+            <h4>Exact Mathematics</h4>
+            <p>
+              For <code>L(x, y) = ½(x² + c·y²)</code>, condition number <code>κ = c</code> limits
+              stable SGD step sizes to <code>η &lt; 2/c</code>. Adam normalizes gradients by
+              <code>√v̂</code>, equalizing effective curvature across axes.
+            </p>
+          </article>
+          <article class="edu-card">
+            <h4>Where 2026 AI Uses This</h4>
+            <p>
+              Adaptive first-order optimizers (Adam / AdamW) paired with reverse-mode autodiff
+              (<code>jax.value_and_grad</code>, PyTorch autograd) train every modern LLM, diffusion
+              model, and neural physics solver.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 4: 2D PCA & Shadow Projection -->
+      <section id="pca-lab" class="lab-panel">
+        <div class="lab-grid">
+          <div class="canvas-card">
+            <div class="canvas-header">
+              <h2>Find the Best 1D Camera Angle (PCA)</h2>
+              <span class="hint">Rotate the projection line or click the canvas to add points!</span>
+            </div>
+            <canvas id="pca-canvas" width="640" height="460"></canvas>
+          </div>
+          <aside class="controls-card">
+            <h3>Subspace Controls</h3>
+            <label class="slider-label">
+              <span>Projection Line Angle θ: <strong id="pca-angle-val">30°</strong></span>
+              <input id="pca-angle" type="range" min="0" max="179" step="1" value="30" />
+            </label>
+            <div class="preset-row">
+              <button id="pca-snap" class="btn btn-primary" type="button">Snap to True PC1</button>
+              <button id="pca-outlier" class="btn btn-ghost" type="button">+ Add Outlier</button>
+              <button id="pca-reset" class="btn btn-ghost" type="button">Reset Cloud</button>
+            </div>
+            <div class="metrics-box" id="pca-metrics"></div>
+            <a
+              class="notebook-link"
+              href="https://github.com/Joao-Pedro-MB/Math-for-ML/blob/main/notebooks/03_dimensionality_reduction_and_pca/04_pca_and_high_dimensional_svd.ipynb"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open Full Notebook: Primal, Dual High-D &amp; Randomized SVD PCA →
+            </a>
+          </aside>
+        </div>
+        <div class="pedagogy-row">
+          <article class="edu-card">
+            <h4>Everyday Intuition (Ages 12+)</h4>
+            <p>
+              Slide the angle θ and watch two numbers move in opposite lockstep: when the
+              <strong>red shadow error lines</strong> become as short as possible, the
+              <strong>blue captured spread (variance)</strong> hits its exact maximum! Try adding an
+              outlier to see why PCA is sensitive to extreme points.
+            </p>
+          </article>
+          <article class="edu-card">
+            <h4>Exact Mathematics</h4>
+            <p>
+              By the Pythagorean theorem, <code>Var(projected) + MSE(residuals) = tr(S)</code> is
+              constant! Maximizing variance along unit vector <code>u</code> is identical to finding
+              the top eigenvector of <code>S = (1/N) X̄ᵀX̄</code>.
+            </p>
+          </article>
+          <article class="edu-card">
+            <h4>Where 2026 AI Uses This</h4>
+            <p>
+              Dual Gram PCA (<code>O(N³)</code>), thin SVD, and Halko-Martinsson-Tropp randomized SVD
+              compress 4,096-D embeddings, power Eigenfaces &amp; genomics, and accelerate vector
+              search indexes.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Built with TypeScript 7 &amp; Vite 8 · Companion to
+        <a href="https://github.com/Joao-Pedro-MB/Math-for-ML" target="_blank" rel="noopener noreferrer"
+          >Joao-Pedro-MB/Math-for-ML</a
+        >
+        (MIT License)
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

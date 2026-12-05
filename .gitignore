@@ -1,0 +1,26 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Testing, linting & notebooks
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.jupyter_local/
+.coverage
+htmlcov/
+
+# Interactive Web Lab (TypeScript 7 / Vite 8)
+web/node_modules/
+web/dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

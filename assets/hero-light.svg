@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Math for ML — Interactive Curriculum, 2026 Modern Stack, and Visual Playground for Learners of All Ages">
+  <defs>
+    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#ECFDF5"/>
+    </linearGradient>
+    <linearGradient id="accent-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="50%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="18" fill="url(#bg-light)" stroke="#CBD5E1"/>
+  <g stroke="#CBD5E1" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="80" x2="1200" y2="80"/>
+    <line x1="0" y1="160" x2="1200" y2="160"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="240" y1="0" x2="240" y2="320"/>
+    <line x1="480" y1="0" x2="480" y2="320"/>
+    <line x1="720" y1="0" x2="720" y2="320"/>
+    <line x1="960" y1="0" x2="960" y2="320"/>
+  </g>
+  <rect x="48" y="40" width="232" height="28" rx="14" fill="#DBEAFE" stroke="#2563EB" stroke-opacity="0.4"/>
+  <text x="164" y="59" text-anchor="middle" fill="#1D4ED8" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">ALL-AGES VISUAL MATH LAB</text>
+  <text x="48" y="122" fill="#0F172A" font-family="Inter, Segoe UI, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">Mathematics for Machine Learning</text>
+  <text x="48" y="160" fill="#334155" font-family="Inter, Segoe UI, sans-serif" font-size="18">Intuition first · Glass-box derivations · 2026 JAX / SciPy / Array-API / TypeScript 7 stack</text>
+  <rect x="48" y="182" width="380" height="4" rx="2" fill="url(#accent-l)"/>
+
+  <g transform="translate(48, 212)" font-family="Inter, Segoe UI, sans-serif">
+    <rect x="0" y="0" width="250" height="72" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="16" y="28" fill="#2563EB" font-size="13" font-weight="700">PILLAR I · LINEAR ALGEBRA</text>
+    <text x="16" y="51" fill="#334155" font-size="13">Ridge, QR, Basis, 10k PageRank</text>
+
+    <rect x="270" y="0" width="265" height="72" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="286" y="28" fill="#D97706" font-size="13" font-weight="700">PILLAR II · CALCULUS &amp; AUTODIFF</text>
+    <text x="286" y="51" fill="#334155" font-size="13">Adam vs SGD, Backprop == JAX</text>
+
+    <rect x="555" y="0" width="265" height="72" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="571" y="28" fill="#059669" font-size="13" font-weight="700">PILLAR III · GEOMETRY &amp; PCA</text>
+    <text x="571" y="51" fill="#334155" font-size="13">RAG Cosine, Eigenfaces, 4-Way PCA</text>
+
+    <rect x="840" y="0" width="264" height="72" rx="12" fill="#2563EB" fill-opacity="0.10" stroke="#2563EB"/>
+    <text x="856" y="28" fill="#1D4ED8" font-size="13" font-weight="700">LIVE BROWSER PLAYGROUND</text>
+    <text x="856" y="51" fill="#0F172A" font-size="13">4 Interactive 60fps Sandboxes ↗</text>
+  </g>
+</svg>

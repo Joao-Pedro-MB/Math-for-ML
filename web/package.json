@@ -1,0 +1,22 @@
+{
+  "name": "math-for-ml-web-lab",
+  "version": "1.0.0",
+  "description": "Interactive visual Mathematics for Machine Learning playground (Basis & Reflection, PageRank Spider Trap, Optimizer Canyon Race, 2D PCA Shadow Lab)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check src tests",
+    "format": "biome format --write src tests",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
