@@ -1,3 +1,4 @@
+# Math for ML
 <p align="center">
   <a href="https://github.com/Joao-Pedro-MB/Math-for-ML/actions/workflows/ci.yml"><img src="https://github.com/Joao-Pedro-MB/Math-for-ML/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://joao-pedro-mb.github.io/Math-for-ML/"><img src="https://img.shields.io/badge/Interactive_Lab-Play_Live-2563EB.svg" alt="Live Interactive Lab"></a>
@@ -7,7 +8,7 @@
   <img src="https://img.shields.io/badge/Web_Lab-TypeScript%207%20%7C%20Vite%208-D97706.svg" alt="TypeScript 7 + Vite 8">
 </p>
 
-**An all-ages, intuition-first laboratory and modern 2026/2027 engineering curriculum inspired by Imperial College London's [*Mathematics for Machine Learning*](https://www.coursera.org/specializations/mathematics-machine-learning) specialization.**
+**An all-ages, intuition-first laboratory and engineering curriculum inspired by Imperial College London's [*Mathematics for Machine Learning*](https://www.coursera.org/specializations/mathematics-machine-learning) specialization.**
 
 Every topic climbs a **3-Layer Learning Ladder**:
 1. **Everyday Intuition (Ages 12+):** Visual analogies and zero-install browser sandboxes anyone can explore immediately.
