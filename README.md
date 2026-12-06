@@ -1,9 +1,3 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-  <img alt="Mathematics for Machine Learning — All-Ages Visual Math Lab & 2026 Modern ML Stack" src="./assets/hero-dark.svg" width="100%">
-</picture>
-
 <p align="center">
   <a href="https://github.com/Joao-Pedro-MB/Math-for-ML/actions/workflows/ci.yml"><img src="https://github.com/Joao-Pedro-MB/Math-for-ML/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://joao-pedro-mb.github.io/Math-for-ML/"><img src="https://img.shields.io/badge/Interactive_Lab-Play_Live-2563EB.svg" alt="Live Interactive Lab"></a>
@@ -25,7 +19,7 @@ Every topic climbs a **3-Layer Learning Ladder**:
 
 ---
 
-## Visual Tour of the Real-World Experiments
+## Visual Tour of the Experiments
 
 <table>
   <tr>
@@ -70,17 +64,6 @@ Every notebook is **100% self-contained** (zero broken Coursera `readonly/` file
 | **3.4** | Geometry & PCA | [PCA: Primal, High-D Dual & SVD](./notebooks/03_dimensionality_reduction_and_pca/04_pca_and_high_dimensional_svd.ipynb) | 4-solver shootout (**Primal vs. Dual Gram `40×+` faster vs. SVD vs. `sklearn` Randomized SVD**), digit Pareto curve & 2D map | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Joao-Pedro-MB/Math-for-ML/blob/main/notebooks/03_dimensionality_reduction_and_pca/04_pca_and_high_dimensional_svd.ipynb) |
 
 > New to the topic? Start with **[`docs/LEARNING_PATH.md`](./docs/LEARNING_PATH.md)** (Tracks for Ages 12+, Undergrads, and Practicing Engineers) and keep **[`docs/FORMULA_COMPENDIUM.md`](./docs/FORMULA_COMPENDIUM.md)** open as your cheat sheet!
-
----
-
-## Subtle Numerical Bugs Caught & Fixed (2021 Coursera Notebooks → 2026 Edition)
-
-Upgrading the original coursework uncovered real numerical bugs that make awesome teaching moments:
-1. **Hidden `1/N²` PCA Covariance Scaling Bug:** The legacy `PCA-week4.ipynb` computed `np.cov(X_normalized / N, bias=True)` — dividing by $N$ *twice*! Because eigenvectors are scale-invariant, projections still passed while every eigenvalue was silently wrong by $1/N^2$.
-2. **Dual Gram PCA Eigenvector Dimension Bug:** Legacy `PCA_high_dim` returned Gram eigenvectors $\mathbf{c}_i \in \mathbb{R}^N$ instead of mapping back to unit-norm feature space $\mathbf{u}_i = \frac{\bar{\mathbf{X}}^T \mathbf{c}_i}{\|\bar{\mathbf{X}}^T \mathbf{c}_i\|_2} \in \mathbb{R}^D$ (masked by a Coursera test typo `assert_allclose(pca_pcs, pca_pcs)`).
-3. **Unclipped `np.arccos` NaN Crash:** Computing the angle between identical float64 vectors can produce $\cos\theta = 1.0000000000000002 \implies \arccos(\cos\theta) = \text{NaN}$. Fixed with `np.clip(..., -1.0, 1.0)`.
-4. **Symmetric `eigh` vs. Complex `eig`:** On rank-deficient $784\times 784$ covariance matrices, `np.linalg.eig` injects tiny imaginary rounding noise (`0j`); switching to `np.linalg.eigh` + deterministic sign canonicalization guarantees real orthonormal bases.
-5. **NumPy 2.x & Modern Ecosystem Readiness:** Eliminated removed `np.float_`, `np.int`, `np.asmatrix`, `%pylab notebook`, global mutable MLP weights, and missing Coursera `readonly/` files.
 
 ---
 
