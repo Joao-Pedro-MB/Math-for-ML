@@ -1,7 +1,5 @@
 """Mathematical invariant and edge-case tests for Pillar I (Linear Algebra)."""
 
-from __future__ import annotations
-
 import numpy as np
 import pytest
 

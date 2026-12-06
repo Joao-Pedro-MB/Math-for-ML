@@ -1,7 +1,5 @@
 """Tests for Pillar III (Statistics, Distances/Angles, Projections & 3-Way PCA Parity)."""
 
-from __future__ import annotations
-
 import numpy as np
 import pytest
 

@@ -1,7 +1,5 @@
 """Pillar I — Linear Algebra: Gaussian elimination, Gram-Schmidt, QR, bases, and PageRank."""
 
-from __future__ import annotations
-
 from dataclasses import dataclass
 from typing import Any, Literal
 

@@ -8,7 +8,7 @@
   <a href="https://github.com/Joao-Pedro-MB/Math-for-ML/actions/workflows/ci.yml"><img src="https://github.com/Joao-Pedro-MB/Math-for-ML/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://joao-pedro-mb.github.io/Math-for-ML/"><img src="https://img.shields.io/badge/Interactive_Lab-Play_Live-2563EB.svg" alt="Live Interactive Lab"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-059669.svg" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB.svg" alt="Python 3.12+">
+  <img src="https://img.shields.io/badge/Python-3.15-3776AB.svg" alt="Python 3.15">
   <img src="https://img.shields.io/badge/Stack-NumPy%202.5%20%7C%20JAX%200.12%20%7C%20SciPy%201.18%20%7C%20sklearn%201.9-7C3AED.svg" alt="2026 Scientific ML Stack">
   <img src="https://img.shields.io/badge/Web_Lab-TypeScript%207%20%7C%20Vite%208-D97706.svg" alt="TypeScript 7 + Vite 8">
 </p>
@@ -94,7 +94,7 @@ uv run math-for-ml tour
 
 ### 2. Verify the Entire Python + TypeScript Test Suites
 ```bash
-# Python 3.12+ (Ruff + Astral ty 1.2 + Pytest across all modules & 10 notebooks)
+# Python 3.15 (Ruff + Astral ty 1.2 + Pytest across all modules & 10 notebooks)
 uv run ruff check . && uv run ty check src && uv run pytest -v
 
 # Interactive Web Lab (Biome 2 + TypeScript 7 + Vitest 5 + Vite 8)

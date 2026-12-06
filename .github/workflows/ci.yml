@@ -8,7 +8,7 @@ on:
 
 jobs:
   python:
-    name: Python 3.13 (Ruff + ty + Pytest + CLI Tour)
+    name: Python 3.15 (Ruff + ty + Pytest + CLI Tour)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -19,8 +19,8 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Setup Python 3.13
-        run: uv python install 3.13
+      - name: Setup Python 3.15
+        run: uv python install 3.15
 
       - name: Sync dependencies
         run: uv sync --dev

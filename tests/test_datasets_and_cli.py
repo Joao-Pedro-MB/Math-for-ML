@@ -1,7 +1,5 @@
 """Tests for deterministic offline datasets and CLI tour entry point."""
 
-from __future__ import annotations
-
 import numpy as np
 
 from math_for_ml import cli, datasets

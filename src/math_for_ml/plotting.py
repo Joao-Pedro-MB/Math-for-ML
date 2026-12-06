@@ -1,7 +1,5 @@
 """Publication-grade, colorblind-safe Matplotlib styling helpers."""
 
-from __future__ import annotations
-
 import matplotlib as mpl
 from cycler import cycler
 

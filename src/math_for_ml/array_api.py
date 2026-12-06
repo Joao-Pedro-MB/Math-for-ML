@@ -5,8 +5,6 @@ exact same implementation runs seamlessly on NumPy 2.5 arrays, JAX 0.12 XLA arra
 PyTorch tensors, or CuPy GPU arrays without a single backend-specific branch.
 """
 
-from __future__ import annotations
-
 from typing import Any
 
 from array_api_compat import array_namespace

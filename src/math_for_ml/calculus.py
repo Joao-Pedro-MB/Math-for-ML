@@ -1,7 +1,5 @@
 """Pillar II — Multivariate Calculus: Jacobians, optimizers, and MLP backpropagation."""
 
-from __future__ import annotations
-
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Literal

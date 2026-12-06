@@ -1,7 +1,5 @@
 """Pillar III — Geometry, Projections, Whitening & Principal Component Analysis (PCA)."""
 
-from __future__ import annotations
-
 from dataclasses import dataclass
 
 import numpy as np

@@ -1,7 +1,5 @@
 """Generate deterministic showcase figures under assets/figures/ for README and docs."""
 
-from __future__ import annotations
-
 import os
 from pathlib import Path
 

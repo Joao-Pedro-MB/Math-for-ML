@@ -4,11 +4,11 @@ build-backend = "hatchling.build"
 
 [project]
 name = "math-for-ml"
-version = "1.0.0"
+version = "1.1.0"
 description = "Interactive Mathematics for Machine Learning curriculum, glass-box + 2026 JAX/SciPy/scikit-learn/Array-API implementations, and real-world AI experiments for learners of all ages."
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.12"
+requires-python = ">=3.15"
 authors = [
     { name = "João Pedro de Moraes Bonucci" }
 ]
@@ -56,7 +56,7 @@ packages = ["src/math_for_ml"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py315"
 extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]

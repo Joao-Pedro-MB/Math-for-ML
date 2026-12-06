@@ -1,7 +1,5 @@
 """Builders for Pillar III — High-Dimensional Geometry & PCA notebooks (07..10)."""
 
-from __future__ import annotations
-
 from _nb_helpers import bootstrap_cell, build_notebook, code, header_cell, md
 from nbformat import NotebookNode
 

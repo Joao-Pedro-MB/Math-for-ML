@@ -1,7 +1,5 @@
 """Tests proving Python Array API backend-agnostic dispatch across NumPy 2.5 & JAX 0.12."""
 
-from __future__ import annotations
-
 import jax
 import jax.numpy as jnp
 import numpy as np

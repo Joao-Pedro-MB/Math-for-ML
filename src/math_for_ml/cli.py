@@ -1,7 +1,5 @@
 """Command-line showcase for the Math-for-ML 2026 glass-box + production stack."""
 
-from __future__ import annotations
-
 import argparse
 import time
 

@@ -1,7 +1,5 @@
 """Verification tests ensuring all 10 notebooks exist, render cleanly, and have zero errors."""
 
-from __future__ import annotations
-
 from pathlib import Path
 
 import nbformat

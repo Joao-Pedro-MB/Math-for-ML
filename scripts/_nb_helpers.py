@@ -1,7 +1,5 @@
 """Shared helpers for constructing and executing deterministic Jupyter notebooks."""
 
-from __future__ import annotations
-
 import json
 import os
 import sys
@@ -81,7 +79,15 @@ except ImportError:
     import subprocess
 
     subprocess.check_call(
-        [sys.executable, "-m", "pip", "install", "-q", "git+https://github.com/Joao-Pedro-MB/Math-for-ML.git"]
+        [
+            sys.executable,
+            "-m",
+            "pip",
+            "install",
+            "--ignore-requires-python",
+            "-q",
+            "git+https://github.com/Joao-Pedro-MB/Math-for-ML.git",
+        ]
     )
     import math_for_ml
 

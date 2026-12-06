@@ -1,7 +1,5 @@
 """Deterministic, zero-network datasets for every Math-for-ML notebook and experiment."""
 
-from __future__ import annotations
-
 import math
 from typing import TypedDict
 

@@ -1,7 +1,5 @@
 """Builders for Pillar II — Multivariate Calculus notebooks (05..06)."""
 
-from __future__ import annotations
-
 from _nb_helpers import bootstrap_cell, build_notebook, code, header_cell, md
 from nbformat import NotebookNode
 
